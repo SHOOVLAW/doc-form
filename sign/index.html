@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="https://shoov.co.il/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Cinzel:wght@400;500&family=Roboto:wght@700&display=swap" rel="stylesheet">
 <style>
 /* חתימה על מסמך – doc.shoov.co.il/sign (26.11.26). צבעים וגופן כמו באתר shoov.co.il */
 :root{--navy:#172a4f;--ink:#0f1624;--mut:#576175;--line:#d1d6e0;--bg:#f6f7f9;--gold:#dfa620;--ok:#15803d;--bad:#b91c1c}
@@ -338,6 +338,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
 
   // אישור חתימה אלקטרונית (30.11.26, לבקשת עו"ד שוב) – טופס משרדי: המסמך, החותם, מאיפה נחתם, רצף האירועים, חותמת אימות ומשבצת לאישור עורך דין
   var T_OPEN = null, T_VER = null, T_READ = null, IP = '';
+  var SEAL = new Image(), SEAL_OK = false; SEAL.onload = function () { SEAL_OK = true; }; SEAL.src = 'seal.png';
   function fmtS(d) { return d ? fmt(d) + ':' + ('0' + d.getSeconds()).slice(-2) : '—'; }
   function devInfo(ua) {
     ua = String(ua || ''); var m, dev = 'לא זוהה', br = 'לא זוהה';
@@ -355,6 +356,10 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
     return (z === 'Asia/Jerusalem' ? 'ישראל' : z || 'לא זוהה') + ' (UTC' + (o < 0 ? '-' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + ('0' + a % 60).slice(-2) : '') + ')';
   }
   function certSeal(g, cx, cy, r, code, date) {
+    /* החותם האלקטרוני של המשרד – הקובץ המקורי (seal.png); מודפסים עליו רק קוד האימות והתאריך. אם התמונה לא נטענה – ציור חלופי למטה */
+    if (SEAL_OK) { g.save(); g.translate(cx, cy); g.drawImage(SEAL, -r, -r, r * 2, r * 2); g.fillStyle = '#1b3c7b'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.direction = 'ltr';
+      var fs = r * 0.1; do { g.font = '700 ' + fs + 'px Roboto, Rubik, Arial, sans-serif'; fs -= r * 0.004; } while (g.measureText(code).width > r * 0.96 && fs > r * 0.06); g.fillText(code, 0, r * 0.275);
+      g.font = '700 ' + (r * 0.086) + 'px Roboto, Rubik, Arial, sans-serif'; g.fillText(date, 0, r * 0.44); g.restore(); return; }
     var NV = '#1b3c7b', GD = '#7f6a36', HE = 'Rubik, Arial, sans-serif';
     var ring = function (rr, lw, col) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.arc(0, 0, rr, 0, Math.PI * 2); g.stroke(); };
     /* טקסט על קשת: האותיות בסדר שבו הן נראות משמאל לימין; top – ראש האות החוצה, אחרת ראש האות למרכז */
@@ -439,7 +444,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
   }
   function ipGet() { try { var ac = window.AbortController ? new AbortController() : null; if (ac) setTimeout(function () { ac.abort(); }, 5000);
     fetch('https://api.ipify.org?format=json', ac ? { signal: ac.signal } : {}).then(function (r) { return r.json(); }).then(function (j) { if (j && /^[0-9a-fA-F.:]{7,45}$/.test(j.ip || '')) IP = j.ip; }).catch(function () {}); } catch (e) {} }
-  function certFonts() { try { return Promise.race([Promise.all([document.fonts.load('700 40px "Frank Ruhl Libre"'), document.fonts.load('500 20px "Frank Ruhl Libre"'), document.fonts.load('400 20px "Frank Ruhl Libre"'), document.fonts.load('500 20px Cinzel'), document.fonts.load('400 20px Cinzel'), document.fonts.load('700 20px Rubik'), document.fonts.load('500 20px Rubik')]), new Promise(function (ok) { setTimeout(ok, 3500); })]).catch(function () {}); } catch (e) { return Promise.resolve(); } }
+  function certFonts() { try { return Promise.race([Promise.all([document.fonts.load('700 40px "Frank Ruhl Libre"'), document.fonts.load('500 20px "Frank Ruhl Libre"'), document.fonts.load('400 20px "Frank Ruhl Libre"'), document.fonts.load('500 20px Cinzel'), document.fonts.load('400 20px Cinzel'), document.fonts.load('700 20px Rubik'), document.fonts.load('700 20px Roboto'), document.fonts.load('500 20px Rubik')]), new Promise(function (ok) { setTimeout(ok, 3500); })]).catch(function () {}); } catch (e) { return Promise.resolve(); } }
   function footer(when) {
     var cv = document.createElement('canvas'); cv.width = 1400; cv.height = 40; var g = cv.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, 1400, 40); g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#576175'; g.font = '400 24px Rubik, Arial, sans-serif';
@@ -486,7 +491,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
   var WHEN = '';
   function build() {
     WHEN = fmt(new Date()); SIG = trimPad();
-    return certFonts().then(function () { return PDFLib.PDFDocument.load(ORIG, { ignoreEncryption: true }); }).then(function (doc) {
+    return certFonts().then(function () { return SEAL_OK || !SEAL.src ? null : new Promise(function (ok) { var t = setTimeout(ok, 2500); SEAL.addEventListener('load', function () { clearTimeout(t); ok(); }); SEAL.addEventListener('error', function () { clearTimeout(t); ok(); }); }); }).then(function () { return PDFLib.PDFDocument.load(ORIG, { ignoreEncryption: true }); }).then(function (doc) {
       var np0 = doc.getPages().length - (INFO.of > 1 ? Math.max(0, (Number(INFO.seq) || 1) - 1) : 0);
       return Promise.all([doc.embedPng(png(footer(WHEN))), doc.embedPng(png(signPage(WHEN, np0))), MY.length ? doc.embedPng(png(SIG)) : null]).then(function (im) {
         var pgs = doc.getPages();
