@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אימות חתימה אלקטרונית | שוב – חברת עורכי דין</title>
+<title>אימות חתימה דיגיטלית | שוב – חברת עורכי דין</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="https://shoov.co.il/favicon.ico">
@@ -135,7 +135,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
       <p class="vnote">אם לא ידוע לך על הבקשה, אפשר פשוט לסגור את הדף. בלי אישור הפרטים לא יוצגו.</p>
     </div>
     <div id="v1" hidden>
-      <h1>אימות חתימה אלקטרונית</h1>
+      <h1>אימות חתימה דיגיטלית</h1>
       <div class="vok" id="vst" role="status"></div>
       <div id="vlock">
         <table class="vt" id="vb"></table>
@@ -154,7 +154,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
       </div>
     </div>
   </div>
-  <div class="foot">אביתר שוב – חברת עורכי דין · עמוד אימות לחתימה אלקטרונית</div>
+  <div class="foot">אביתר שוב – חברת עורכי דין · עמוד אימות לחתימה דיגיטלית</div>
   <div class="foot legal" style="margin-top:6px"><a href="https://shoov.co.il/terms" target="_blank" rel="noopener">תקנון האתר</a> · <a href="https://shoov.co.il/privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a> · <a href="https://shoov.co.il/accessibility" target="_blank" rel="noopener">הצהרת נגישות</a></div>
 </div>
 <script>
@@ -173,7 +173,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
     call('grant', mo[1], false).then(function (r) {
       $('v0').hidden = true; $('vA').hidden = false;
-      $('vAt').textContent = (r.name ? 'שלום ' + r.name + ', ' : '') + 'התבקשה צפייה בפרטי האימות של החתימה האלקטרונית שלך על "' + r.title + '". באישור שלך הפרטים יוצגו למבקש למשך 30 דקות.';
+      $('vAt').textContent = (r.name ? 'שלום ' + r.name + ', ' : '') + 'התבקשה צפייה בפרטי האימות של החתימה הדיגיטלית שלך על "' + r.title + '". באישור שלך הפרטים יוצגו למבקש למשך 30 דקות.';
       $('vAb').onclick = function () { var b = this; b.disabled = true; b.textContent = 'מאשר…';
         call('grant', mo[1], true).then(function () { $('vA').innerHTML = '<h1>הצפייה אושרה ✓</h1><p class="lead">הפרטים מוצגים כעת למבקש, למשך 30 דקות. אפשר לסגור את הדף. תודה.</p>'; })
           .catch(function (e) { b.disabled = false; b.textContent = 'אני מאשר/ת את הצפייה'; bad(e.message); }); };
@@ -210,7 +210,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
   var base = function (r) {
     var ok = r.st === 'signed';
     $('vst').className = 'vok' + (ok ? '' : ' w');
-    $('vst').textContent = ok ? '✓ המסמך נחתם אלקטרונית באמצעות מערכת החתימות של המשרד' + (r.signedAt ? ', ביום ' + ft(r.signedAt) : '') : r.st === 'cancel' ? 'בקשת החתימה הזו בוטלה על ידי המשרד' : 'המסמך נשלח לחתימה וטרם נחתם';
+    $('vst').textContent = ok ? '✓ המסמך נחתם דיגיטלית באמצעות מערכת החתימות של המשרד' + (r.signedAt ? ', ביום ' + ft(r.signedAt) : '') : r.st === 'cancel' ? 'בקשת החתימה הזו בוטלה על ידי המשרד' : 'המסמך נשלח לחתימה וטרם נחתם';
     if (!shown) { shown = true; row($('vb'), 'קוד אימות', label(r), 1); row($('vb'), 'אומת מול', r.office); if (!ok) $('vask').hidden = true; }
     $('v0').hidden = true; $('v1').hidden = false;
     if (r.full) full(r);
