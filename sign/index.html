@@ -99,6 +99,10 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
 @keyframes thin-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:560px){.card{padding:0}.brand img{height:84px;margin:-24px 0 -26px}h1{font-size:28px}}
 @media (prefers-reduced-motion:reduce){#s0,#s1,#s2,#s3,#s4{animation:none}}
+.foot a{color:inherit;text-decoration:underline}
+:focus-visible{outline:3px solid #b8860b;outline-offset:2px}
+.typed{display:grid;gap:8px;margin:10px 0}.typed input{font-size:18px;letter-spacing:0;text-align:right;direction:rtl}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -131,19 +135,26 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
     </div>
 
     <div id="s2" hidden>
-      <div class="steps"><span id="st1">1. קריאה</span><span id="st2">2. חתימה</span><span id="st3">3. אישור ושליחה</span></div>
-      <h1 id="h2">קריאת המסמך</h1>
+      <div class="steps" role="list" aria-label="שלבי החתימה"><span id="st1" role="listitem">1. קריאה</span><span id="st2" role="listitem">2. חתימה</span><span id="st3" role="listitem">3. אישור ושליחה</span></div>
+      <h1 id="h2" tabindex="-1">קריאת המסמך</h1>
       <p class="lead" id="t2"></p>
       <p class="lead" id="sub2" style="margin-top:-8px"></p>
       <button class="fsb" id="fsOpen" type="button">🔍 פתיחת המסמך במסך מלא (אפשר להגדיל)</button>
-      <div class="pages" id="pages"></div>
+      <button class="fsb" id="pdfOpen" type="button">📄 פתיחת המסמך כקובץ PDF (מתאים לקורא מסך)</button>
+      <div class="pages" id="pages" tabindex="0" role="region" aria-label="המסמך לחתימה – תצוגה"></div>
       <div id="pA">
         <label class="agree"><input type="checkbox" id="agree"> קראתי את המסמך ואני מסכים/ה לחתום עליו באופן אלקטרוני</label>
         <button class="btn" id="toSign" type="button">קראתי – להמשיך לחתימה</button>
       </div>
       <div id="pB" hidden>
-        <canvas class="pad" id="pad"></canvas>
-        <div class="row"><span>חותמים באצבע או בעכבר בתוך המסגרת</span><button class="ghost" id="clear">ניקוי</button></div>
+        <canvas class="pad" id="pad" role="img" aria-label="משטח חתימה: חותמים באצבע או בעכבר. למי שלא יכול לצייר יש מתחת אפשרות לחתום בהקלדת השם"></canvas>
+        <div class="row"><span>חותמים באצבע או בעכבר בתוך המסגרת</span><button class="ghost" id="clear" type="button">ניקוי</button></div>
+        <div style="text-align:center"><button class="ghost" id="typedOpen" type="button" aria-expanded="false" aria-controls="typedBox">לא ניתן לצייר? חתימה בהקלדת השם</button></div>
+        <div class="typed" id="typedBox" hidden>
+          <label for="typedName">שם מלא, כפי שיופיע כחתימה</label>
+          <input id="typedName" type="text" autocomplete="name">
+          <button class="ghost" id="typedGo" type="button">להשתמש בשם כחתימה</button>
+        </div>
         <button class="btn" id="sign">אישור החתימה</button>
         <div style="text-align:center;margin-top:10px"><button class="ghost" id="backA" type="button">חזרה למסמך</button></div>
       </div>
@@ -158,10 +169,11 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
       <div class="ok" id="okt">המסמך נחתם ונשלח למשרד. תודה!</div>
     </div>
 
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
   </div>
   <div id="fs" hidden><div class="bar"><button id="fsClose" type="button">✕ סגירה</button><span class="sp"></span><button id="zOut" type="button" aria-label="הקטנה">−</button><span class="z" id="zv">100%</span><button id="zIn" type="button" aria-label="הגדלה">+</button></div><div class="sc" id="fsPages"></div></div>
   <div class="foot">אביתר שוב – חברת עורכי דין · החתימה מתועדת: קוד אימות, מועד וטביעת אצבע דיגיטלית של המסמך</div>
+  <div class="foot legal" style="margin-top:6px"><a href="https://shoov.co.il/terms" target="_blank" rel="noopener">תקנון האתר</a> · <a href="https://shoov.co.il/privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a> · <a href="https://shoov.co.il/accessibility" target="_blank" rel="noopener">הצהרת נגישות</a></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -303,7 +315,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
       var box = $('pages'); box.innerHTML = ''; var chain = Promise.resolve();
       for (var i = 1; i <= pdf.numPages; i++) (function (n) {
         chain = chain.then(function () { return pdf.getPage(n); }).then(function (pg) {
-          var vp = pg.getViewport({ scale: 1.6 }); var cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+          var vp = pg.getViewport({ scale: 1.6 }); var cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'עמוד ' + n + ' מתוך ' + pdf.numPages + ' של המסמך');
           var w = document.createElement('div'); w.className = 'spw'; w.appendChild(cv); box.appendChild(w);
           return pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
         });
@@ -341,7 +353,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
     fit(); var d = false;
     var p = function (e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
     c.onpointerdown = function (e) { d = true; c.setPointerCapture(e.pointerId); var q = p(e); x.beginPath(); x.moveTo(q[0], q[1]); };
-    c.onpointermove = function (e) { if (!d) return; var q = p(e); x.lineTo(q[0], q[1]); x.stroke(); drawn = true; say(''); };
+    c.onpointermove = function (e) { if (!d) return; var q = p(e); x.lineTo(q[0], q[1]); x.stroke(); drawn = true; TYPED = false; say(''); };
     c.onpointerup = c.onpointercancel = function () { d = false; };
     $('clear').onclick = fit;
   }
@@ -433,7 +445,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
     table('ג. מאיפה נחתם', [['מכשיר', D.dev], ['דפדפן', D.br], ['אזור זמן במכשיר', tzInfo()], ['כתובת IP', IP || 'לא נרשמה', IP ? 1 : 0]]);
     var ev = []; if (C.sent) ev.push([fmtS(new Date(C.sent)), 'המסמך נשלח לחותם מהמשרד']);
     ev.push([fmtS(T_OPEN), 'החותם פתח את הקישור האישי']); if (T_REC) ev.push([fmtS(T_REC), 'החותם הסכים להקלטת פגישת האימות']); if (T_VER) ev.push([fmtS(T_VER), 'החותם אימת את זהותו בקוד חד-פעמי']);
-    ev.push([fmtS(T_READ), 'החותם סימן "קראתי את המסמך" והמשיך לחתימה'], [fmtS(now), 'החותם חתם על המסמך']);
+    ev.push([fmtS(T_READ), 'החותם סימן "קראתי את המסמך" והמשיך לחתימה'], [fmtS(now), TYPED ? 'החותם חתם על המסמך בהקלדת שמו' : 'החותם חתם על המסמך']);
     table('ד. רצף האירועים (לפי שעון המכשיר של החותם)', ev.map(function (e) { return [e[0], e[1], 0, 1]; }), 290);
     /* הצהרה */
     g.fillStyle = INK; F(400, 19); T('החותם צפה במסמך המלא, אישר שקרא אותו והסכים לחתום עליו באופן אלקטרוני. יומן הפעולות המלא שמור במערכת המשרד.', R, 1316);
@@ -486,13 +498,24 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
   function phase(k) {
     PH = k; var n = MY.length;
     $('pA').hidden = k !== 'A'; $('pB').hidden = k !== 'B'; $('pC').hidden = k !== 'C';
-    $('pages').hidden = k === 'B'; $('fsOpen').hidden = k === 'B';
-    ['st1', 'st2', 'st3'].forEach(function (id, i) { $(id).className = 'ABC'.indexOf(k) === i ? 'on' : 'ABC'.indexOf(k) > i ? 'ok' : ''; });
+    $('pages').hidden = k === 'B'; $('fsOpen').hidden = k === 'B'; $('pdfOpen').hidden = k !== 'A';
+    ['st1', 'st2', 'st3'].forEach(function (id, i) { $(id).className = 'ABC'.indexOf(k) === i ? 'on' : 'ABC'.indexOf(k) > i ? 'ok' : ''; if ('ABC'.indexOf(k) === i) $(id).setAttribute('aria-current', 'step'); else $(id).removeAttribute('aria-current'); });
     if (k === 'A') { $('h2').textContent = 'קריאת המסמך'; $('sub2').textContent = n ? 'המסגרות הצהובות מראות איפה תופיע החתימה שלך (' + n + (n > 1 ? ' מקומות' : ' מקום') + '). קוראים, ואז ממשיכים לחתימה.' : 'קוראים את המסמך, ואז ממשיכים לחתימה.'; }
     if (k === 'B') { $('h2').textContent = 'חתימה'; $('sub2').textContent = 'חותמים פעם אחת בתוך המסגרת.' + (n > 1 ? ' המערכת תוסיף את החתימה בכל ' + n + ' המקומות במסמך.' : ''); setupPad(); }
     if (k === 'C') { $('h2').textContent = 'בדיקה ואישור סופי'; $('sub2').textContent = 'זה המסמך עם החתימה שלך' + (n > 1 ? ' בכל ' + n + ' המקומות' : '') + '. אם הכל נראה טוב – לוחצים על אישור סופי.'; }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' }); try { $('h2').focus({ preventScroll: true }); } catch (e) {}
   }
+  /* נגישות (30.11.26): חתימה בהקלדת השם למי שלא יכול לצייר, ופתיחת המסמך כקובץ PDF לקורא מסך */
+  var TYPED = false;
+  $('typedOpen').onclick = function () { var on = $('typedBox').hidden; $('typedBox').hidden = !on; this.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) $('typedName').focus(); };
+  $('typedGo').onclick = function () {
+    var nm = $('typedName').value.trim(); if (nm.length < 2) { say('צריך להקליד שם מלא', true); return; }
+    $('clear').onclick(); var c = $('pad'), g = c.getContext('2d'), fs = Math.round(c.height * 0.36);
+    g.save(); g.fillStyle = '#0f1624'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+    do { g.font = 'italic 500 ' + fs + 'px "Frank Ruhl Libre", David, "Times New Roman", serif'; fs -= 4; } while (g.measureText(nm).width > c.width * 0.9 && fs > 24);
+    g.fillText(nm, c.width / 2, c.height / 2); g.restore(); drawn = true; TYPED = true; say('השם הוכנס כחתימה. אפשר להמשיך ל"אישור החתימה".');
+  };
+  $('pdfOpen').onclick = function () { if (!ORIG) return; try { var u = URL.createObjectURL(new Blob([ORIG], { type: 'application/pdf' })); window.open(u, '_blank', 'noopener'); setTimeout(function () { URL.revokeObjectURL(u); }, 120000); } catch (e) { say('לא הצלחנו לפתוח את הקובץ', true); } };
   $('toSign').onclick = function () { if (!$('agree').checked) { say('צריך לסמן שקראת את המסמך', true); return; } say(''); T_READ = new Date(); phase('B'); };
   $('backA').onclick = function () { say(''); phase('A'); };
   $('reSign').onclick = function () { say(''); OUT = null; render(ORIG); phase('B'); };
@@ -526,7 +549,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
   $('pDone').onclick = function () {
     var btn = this; if (!OUT) return;
     busy(btn, true, 'שולחים למשרד…'); say(''); $('reSign').disabled = true;
-    call('done', TOK, SESS, { data: bytesToB64(OUT), ua: navigator.userAgent, tzo: new Date().getTimezoneOffset(), ip: IP })
+    call('done', TOK, SESS, { data: bytesToB64(OUT), ua: navigator.userAgent, tzo: new Date().getTimezoneOffset(), ip: IP, typed: TYPED ? 1 : 0 })
       .then(function (d) {
         show('s3'); $('okt').textContent = 'המסמך "' + INFO.title + '" נחתם ונשלח למשרד. תודה! אין צורך לעשות שום דבר נוסף.';
         if (d && d.group && d.group.length > 1) { $('okt').textContent = d.next ? 'חתמת ✓ – המסמך הועבר כעת לחתימת ' + d.next.name + '. שלחנו אל ' + d.next.name + ' קישור אישי נפרד בהודעה משלו – החתימה הבאה נעשית מהקישור הזה, לא מהקישור שלך.' : 'חתמת ✓ – כל החותמים חתמו. המסמך החתום נשלח למשרד.'; $('okt').parentNode.insertBefore(grpList(d.group, INFO.seq), $('okt').nextSibling); }
