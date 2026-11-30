@@ -101,6 +101,21 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
 @media (prefers-reduced-motion:reduce){#s0,#s1,#s2,#s3,#s4{animation:none}}
 .foot a{color:inherit;text-decoration:underline}
 :focus-visible{outline:3px solid #b8860b;outline-offset:2px}
+/* מברק (30.11.26, לבקשת עו"ד שוב): קו בין הלקוח למשרד שמתקדם עם שלבי החתימה. ציור קווי בלבד, בלי ספריות */
+.tgw{display:flex;justify-content:center;margin:0 0 10px}
+#tg{width:100%;max-width:330px;height:auto;overflow:visible}
+#tg .wire{stroke:#d1d6e0;stroke-width:3;stroke-dasharray:6 6}
+#tg .tape{fill:#fff;stroke:#d1d6e0}
+#tg .dot{fill:#172a4f;opacity:0}
+#tg.tgB .dot{animation:tgTap .4s ease forwards}#tg.tgC .dot,#tg.tgD .dot,#tg.tgE .dot{opacity:1}
+#tg .pulse{fill:#c9961e;opacity:0}#tg.tgD .pulse{animation:tgFly 1.4s cubic-bezier(.5,0,.5,1) infinite}
+#tg .office{transition:stroke .5s,stroke-width .5s}#tg.tgE .office{stroke:#15803d;stroke-width:3}
+#tg .ok{opacity:0;transition:opacity .5s .2s}#tg.tgE .ok{opacity:1}
+#tg .rec{opacity:0}#tg.tgE .rec{animation:tgTap .4s ease forwards}
+@keyframes tgTap{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes tgFly{0%{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(-148px);opacity:0}}
+@media (prefers-reduced-motion: reduce){#tg *{transition:none!important;animation:none!important}#tg.tgB .dot,#tg.tgE .rec{opacity:1}}
+
 .typed{display:grid;gap:8px;margin:10px 0}.typed input{font-size:18px;letter-spacing:0;text-align:right;direction:rtl}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -134,6 +149,15 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
       <div id="meetBox2"></div>
     </div>
 
+<div class="tgw" id="tgw" hidden aria-hidden="true"><svg id="tg" class="tgA" viewBox="0 0 300 176">
+        <g><rect x="236" y="62" width="48" height="40" rx="6" fill="#172a4f"/><text x="260" y="88" text-anchor="middle" font-size="18" fill="#fff">✍️</text><text x="260" y="120" text-anchor="middle" font-size="12" fill="#576175" font-family="Rubik,Arial,sans-serif">את/ה</text></g>
+        <g><rect class="office" x="4" y="56" width="72" height="46" rx="6" fill="#fff" stroke="#1b3c7b" stroke-width="2"/><text x="40" y="79" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="1" fill="#1b3c7b" font-family="Cinzel,'Times New Roman',serif">SHOOV</text><line x1="16" y1="84" x2="64" y2="84" stroke="#1b3c7b" stroke-width="1"/><text x="40" y="93" text-anchor="middle" font-size="5.5" letter-spacing="1.5" fill="#7f6a36" font-family="Cinzel,'Times New Roman',serif">LAW FIRM</text><text x="40" y="120" text-anchor="middle" font-size="12" fill="#576175" font-family="Rubik,Arial,sans-serif">המשרד</text>
+          <g class="ok"><circle cx="72" cy="58" r="11" fill="#15803d"/><path d="M66 58l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <line class="wire" x1="232" y1="82" x2="80" y2="82"/>
+        <circle class="pulse" cx="228" cy="82" r="6"/><circle class="pulse" cx="228" cy="82" r="6" style="animation-delay:.45s"/><circle class="pulse" cx="228" cy="82" r="6" style="animation-delay:.9s"/>
+        <rect class="tape" x="150" y="132" width="134" height="26" rx="4"/><g id="tgDots"></g>
+        <rect class="tape" x="16" y="132" width="110" height="26" rx="4"/><text class="rec" x="71" y="150" text-anchor="middle" font-size="12" font-family="Rubik,Arial,sans-serif" fill="#15803d">התקבל ✓</text>
+      </svg></div>
     <div id="s2" hidden>
       <div class="steps" role="list" aria-label="שלבי החתימה"><span id="st1" role="listitem">1. קריאה</span><span id="st2" role="listitem">2. חתימה</span><span id="st3" role="listitem">3. אישור ושליחה</span></div>
       <h1 id="h2" tabindex="-1">קריאת המסמך</h1>
@@ -185,7 +209,8 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
   try { if (TOK) sessionStorage.setItem('sgt', TOK); else TOK = sessionStorage.getItem('sgt') || ''; } catch (e) {} // רענון הדף לא מאבד את הקישור
   var SESS = '', INFO = {}, ORIG = null, H0 = '', REF = '';
   var $ = function (id) { return document.getElementById(id); };
-  var show = function (n) { ['s0', 's1', 's2', 's3', 's4'].forEach(function (s) { $(s).hidden = s !== n; }); };
+  var show = function (n) { ['s0', 's1', 's2', 's3', 's4'].forEach(function (s) { $(s).hidden = s !== n; }); if ($('tgw')) { $('tgw').hidden = n !== 's2' && n !== 's3'; if (n === 's3') tgSet('E'); } };
+  var tgSet = function (k) { var t = $('tg'); if (t) t.setAttribute('class', 'tg' + k); };
   var say = function (t, bad) { $('msg').textContent = t || ''; $('msg').className = 'msg' + (bad ? ' bad' : ''); };
   function call(fn, a, b, c) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, a: a, b: b, c: c }) })
@@ -320,7 +345,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
           return pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
         });
       })(i);
-      return chain.then(function () { if (final) return; NP = pdf.numPages; MY = mySpots(NP); drawBoxes(); phase(PH); });
+      return chain.then(function () { if (final) return; NP = pdf.numPages; MY = mySpots(NP); drawBoxes(); if (PH !== 'B') phase(PH); }); /* אם הלקוח כבר עבר לחתימה לפני שהמסמך סיים להיטען – לא לאפס לו את משטח החתימה (30.11.26) */
     });
   }
 
@@ -496,7 +521,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
     var o = document.createElement('canvas'); o.width = x1 - x0; o.height = y1 - y0; o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height); return o;
   }
   function phase(k) {
-    PH = k; var n = MY.length;
+    PH = k; var n = MY.length; tgSet(k);
     $('pA').hidden = k !== 'A'; $('pB').hidden = k !== 'B'; $('pC').hidden = k !== 'C';
     $('pages').hidden = k === 'B'; $('fsOpen').hidden = k === 'B'; $('pdfOpen').hidden = k !== 'A';
     ['st1', 'st2', 'st3'].forEach(function (id, i) { $(id).className = 'ABC'.indexOf(k) === i ? 'on' : 'ABC'.indexOf(k) > i ? 'ok' : ''; if ('ABC'.indexOf(k) === i) $(id).setAttribute('aria-current', 'step'); else $(id).removeAttribute('aria-current'); });
@@ -546,15 +571,16 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
       .catch(function (e) { say(e.message || 'לא הצלחנו להכין את המסמך – אפשר לנסות שוב', true); })
       .then(function () { busy(btn, false, 'אישור החתימה'); });
   };
+  (function () { var g = $('tgDots'); if (!g) return; for (var k = 0; k < 11; k++) { var w = k % 3 === 1 ? 12 : 4, c = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); c.setAttribute('class', 'dot'); c.setAttribute('x', 270 - k * 11 - w); c.setAttribute('y', 143); c.setAttribute('width', w); c.setAttribute('height', 4); c.setAttribute('rx', 2); c.style.animationDelay = (k * 0.09) + 's'; g.appendChild(c); } })();
   $('pDone').onclick = function () {
     var btn = this; if (!OUT) return;
-    busy(btn, true, 'שולחים למשרד…'); say(''); $('reSign').disabled = true;
+    busy(btn, true, 'שולחים למשרד…'); say(''); $('reSign').disabled = true; tgSet('D');
     call('done', TOK, SESS, { data: bytesToB64(OUT), ua: navigator.userAgent, tzo: new Date().getTimezoneOffset(), ip: IP, typed: TYPED ? 1 : 0 })
       .then(function (d) {
         show('s3'); $('okt').textContent = 'המסמך "' + INFO.title + '" נחתם ונשלח למשרד. תודה! אין צורך לעשות שום דבר נוסף.';
         if (d && d.group && d.group.length > 1) { $('okt').textContent = d.next ? 'חתמת ✓ – המסמך הועבר כעת לחתימת ' + d.next.name + '. שלחנו אל ' + d.next.name + ' קישור אישי נפרד בהודעה משלו – החתימה הבאה נעשית מהקישור הזה, לא מהקישור שלך.' : 'חתמת ✓ – כל החותמים חתמו. המסמך החתום נשלח למשרד.'; $('okt').parentNode.insertBefore(grpList(d.group, INFO.seq), $('okt').nextSibling); }
         say(''); window.scrollTo({ top: 0, behavior: 'smooth' });
-      }).catch(function (e) { say(e.message || 'החתימה לא נשמרה – אפשר לנסות שוב', true); busy(btn, false, '✓ אישור סופי ושליחה למשרד'); $('reSign').disabled = false; });
+      }).catch(function (e) { tgSet('C'); say(e.message || 'החתימה לא נשמרה – אפשר לנסות שוב', true); busy(btn, false, '✓ אישור סופי ושליחה למשרד'); $('reSign').disabled = false; });
   };
 })();
 </script>
