@@ -46,6 +46,8 @@ textarea{min-height:120px;resize:vertical}
 .foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:18px;font-weight:300}
 .foot a{color:var(--navy);text-decoration:none}
 @media(max-width:560px){.wrap{padding:16px 12px 40px}.row{flex-direction:column;gap:0}.card{padding:20px 16px;border-radius:14px}.brand img{height:104px;margin:-30px 0 -32px}h1{font-size:21px}}
+:focus-visible{outline:3px solid #b8860b;outline-offset:2px}
+.foot a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -66,15 +68,16 @@ textarea{min-height:120px;resize:vertical}
     <select id="topic"><option value="">בחירה…</option></select>
     <label for="text">מה ברצונך למסור?</label>
     <textarea id="text" placeholder="אפשר לכתוב כאן הודעה למשרד"></textarea>
-    <label>מסמכים <small>(PDF, תמונה או Word · עד 10 קבצים)</small></label>
-    <div class="drop" id="drop"><b>📎 צירוף מסמכים או צילום</b><br><small>לחיצה כאן – אפשר לצלם ישר מהטלפון</small></div>
+    <label id="dropLbl">מסמכים <small>(PDF, תמונה או Word · עד 10 קבצים)</small></label>
+    <div class="drop" id="drop" role="button" tabindex="0" aria-labelledby="dropLbl" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><b>📎 צירוף מסמכים או צילום</b><br><small>לחיצה כאן – אפשר לצלם ישר מהטלפון</small></div>
     <input id="fi" type="file" multiple accept="application/pdf,image/*,.doc,.docx" style="display:none">
     <div class="files" id="files"></div>
     <button class="btn" id="go" type="button">שליחה</button>
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
     <div class="note">הפרטים נשמרים במערכת המשרד בלבד ומשמשים לטיפול בפנייה.</div>
   </div>
-  <div class="foot"><a href="https://shoov.co.il" target="_blank">shoov.co.il</a></div>
+  <div class="foot"><a href="https://shoov.co.il" target="_blank" rel="noopener">shoov.co.il</a></div>
+  <div class="foot legal" style="margin-top:6px"><a href="https://shoov.co.il/terms" target="_blank" rel="noopener">תקנון האתר</a> · <a href="https://shoov.co.il/privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a> · <a href="https://shoov.co.il/accessibility" target="_blank" rel="noopener">הצהרת נגישות</a></div>
 </div>
 <script>
 (function () {
