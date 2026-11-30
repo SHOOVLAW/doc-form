@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="https://shoov.co.il/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* חתימה על מסמך – doc.shoov.co.il/sign (26.11.26). צבעים וגופן כמו באתר shoov.co.il */
 :root{--navy:#172a4f;--ink:#0f1624;--mut:#576175;--line:#d1d6e0;--bg:#f6f7f9;--gold:#dfa620;--ok:#15803d;--bad:#b91c1c}
@@ -54,6 +54,51 @@ input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,42,79,.1)}
 #fs .sc canvas{display:block;margin:0 auto 12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);max-width:none}
 [hidden]{display:none!important}
 @media(max-width:560px){.card{padding:18px 14px}.brand img{height:98px;margin:-28px 0 -30px}h1{font-size:20px}}
+
+/* ===== עיצוב דק (30.11.26, לבקשת עו"ד שוב): אותו קו של דף בקשת הפגישה והשאלון. שכבת עיצוב בלבד, בלי שינוי בלוגיקה. ===== */
+:root{--ink:#1d1d1f;--mut:#6e6e73;--line:#e3e5ea;--bg:#fbfbfd;--soft:#f0f1f5;color-scheme:light}
+body{font-weight:300;-webkit-font-smoothing:antialiased;line-height:1.5;font-size:17px}
+.wrap{max-width:600px;padding:18px max(22px,env(safe-area-inset-right,0px)) 56px max(22px,env(safe-area-inset-left,0px))}
+.brand{margin:0 0 22px}
+.brand img{height:96px;margin:-28px 0 -30px}
+.brand .ln{display:none}
+.card{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+h1{font-size:30px;font-weight:300;letter-spacing:-.01em;line-height:1.15;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.lead{font-size:16px;margin:0 0 22px}
+.doc{border:0;background:var(--soft);border-radius:18px;padding:16px 18px;margin:14px 0}
+.doc b{font-weight:400}
+input{border:1px solid transparent;background:var(--soft);border-radius:16px;padding:16px;font-weight:400}
+input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
+.btn{height:56px;padding:0 24px;margin-top:18px;font:400 17px Rubik,Arial,sans-serif;letter-spacing:.01em;transition:opacity .2s,transform .12s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.45}
+.ghost{border:1px solid var(--line);color:var(--ink);padding:11px 18px;font-size:15px;font-weight:400}
+.msg{font-weight:400}
+.pages{border:0;border-radius:18px;background:var(--soft);padding:12px;margin:14px 0}
+.pages canvas{box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:4px}
+.agree{font-size:15.5px;gap:12px;align-items:center;margin:14px 0}
+.agree input{width:22px;height:22px;margin:0;padding:0;accent-color:var(--ink);flex:0 0 auto}
+.pad{height:180px;border:1px dashed #c4c8d2;border-radius:18px;background:var(--bg)}
+.row{font-size:13.5px;margin-top:10px}
+.grp{gap:8px;margin:14px 0}
+.grp li{border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:15px}
+.grp .p{font-weight:400;padding:3px 12px}
+.grp .me{font-weight:500}
+.ok{background:var(--soft);color:var(--ink);border-radius:18px;padding:18px;font-weight:400}
+.note{font-size:13px;margin-top:16px}
+.foot{font-size:13px;margin-top:36px}
+.fsb{border:1px solid var(--line);color:var(--ink);background:transparent;height:50px;padding:0 18px;font:400 15.5px Rubik,Arial,sans-serif;margin-top:14px}
+.steps{gap:6px;margin:0 0 26px}
+.steps span{font-size:12.5px;letter-spacing:.03em;padding:10px 2px 0;border-radius:0;background:transparent;color:var(--mut);border-top:2px solid var(--line)}
+.steps span.on{background:transparent;color:var(--ink);font-weight:400;border-top-color:var(--ink)}
+.steps span.ok{background:transparent;color:var(--mut);border-top-color:var(--ink)}
+#fs{background:#1c1e22}
+#fs .bar{background:rgba(28,30,34,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+#fs .bar button{background:rgba(255,255,255,.1);border-radius:999px;font-weight:400;font-size:16px;padding:0 16px}
+#s0,#s1,#s2,#s3,#s4{animation:thin-in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes thin-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.card{padding:0}.brand img{height:84px;margin:-24px 0 -26px}h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){#s0,#s1,#s2,#s3,#s4{animation:none}}
 </style>
 </head>
 <body>
@@ -150,8 +195,8 @@ input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,42,79,.1)}
   history.replaceState(null, '', location.pathname); // הקישור הסודי לא נשאר בשורת הכתובת
 
   call('open', TOK, navigator.userAgent).then(function (r) {
-    INFO = r;
-    if (r.st === 'signed') { show('s3'); $('okt').textContent = 'המסמך "' + r.title + '" כבר נחתם. תודה!'; if (r.group && r.group.length > 1) $('okt').parentNode.insertBefore(grpList(r.group, r.seq), $('okt').nextSibling); return; }
+    INFO = r; T_OPEN = new Date(); ipGet();
+    if (r.st === 'signed') { show('s3'); $('okt').textContent = 'המסמך "' + r.title + '" כבר נחתם. תודה!'; if (r.group && r.group.length > 1) { if (r.group.some(function (x) { return x.st !== 'signed' && x.st !== 'cancel'; })) $('okt').textContent = 'החתימה שלך על "' + r.title + '" התקבלה. תודה! מי שעוד לא חתם מקבל קישור אישי משלו בהודעה נפרדת (וואטסאפ או מייל), וחותם משם – לא מהקישור הזה.'; $('okt').parentNode.insertBefore(grpList(r.group, r.seq), $('okt').nextSibling); } return; }
     $('hi').textContent = (r.name ? 'שלום ' + r.name + ', ' : '') + 'מסמך לחתימה';
     if (r.wa) $('codeWa').hidden = false;
     if (r.level === 'h') meetBox($('meetBox'), r, true);
@@ -202,7 +247,7 @@ input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,42,79,.1)}
   $('verify').onclick = function () {
     var btn = this, c = $('code').value; if (!/^\d{6}$/.test(c)) { say('צריך 6 ספרות', true); return; }
     busy(btn, true, 'מאמתים…');
-    call('verify', TOK, c).then(function (r) { SESS = r.sess; return INFO.level === 'h' && !INFO.idOk ? waitId() : null; }).then(function () { return call('pdf', TOK, SESS); }).then(function (r) {
+    call('verify', TOK, c).then(function (r) { SESS = r.sess; T_VER = new Date(); return INFO.level === 'h' && !INFO.idOk ? waitId() : null; }).then(function () { return call('pdf', TOK, SESS); }).then(function (r) {
       H0 = r.h0; REF = r.ref; ORIG = b64ToBytes(r.data); toDoc(); return render(ORIG);
     }).catch(function (e) { say(e.message, true); }).then(function () { busy(btn, false, 'אימות'); });
   };
@@ -291,26 +336,110 @@ input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,42,79,.1)}
     $('clear').onclick = fit;
   }
 
-  // דף חתימה (תמונה) – עברית מצוירת בדפדפן, בלי תלות בגופנים בתוך ה-PDF
-  function signPage(when) {
+  // אישור חתימה אלקטרונית (30.11.26, לבקשת עו"ד שוב) – טופס משרדי: המסמך, החותם, מאיפה נחתם, רצף האירועים, חותמת אימות ומשבצת לאישור עורך דין
+  var T_OPEN = null, T_VER = null, T_READ = null, IP = '';
+  function fmtS(d) { return d ? fmt(d) + ':' + ('0' + d.getSeconds()).slice(-2) : '—'; }
+  function devInfo(ua) {
+    ua = String(ua || ''); var m, dev = 'לא זוהה', br = 'לא זוהה';
+    if (/iPhone/.test(ua)) dev = 'טלפון נייד – iPhone'; else if (/iPad/.test(ua)) dev = 'טאבלט – iPad';
+    else if (/Android/.test(ua)) dev = (/Mobile/.test(ua) ? 'טלפון נייד' : 'טאבלט') + ' – Android'; else if (/Macintosh/.test(ua)) dev = 'מחשב – Mac';
+    else if (/Windows/.test(ua)) dev = 'מחשב – Windows'; else if (/Linux/.test(ua)) dev = 'מחשב – Linux';
+    if ((m = ua.match(/EdgA?\/(\d+)/))) br = 'Edge ' + m[1]; else if ((m = ua.match(/SamsungBrowser\/(\d+)/))) br = 'Samsung Internet ' + m[1];
+    else if ((m = ua.match(/(?:Firefox|FxiOS)\/(\d+)/))) br = 'Firefox ' + m[1]; else if ((m = ua.match(/(?:Chrome|CriOS)\/(\d+)/))) br = 'Chrome ' + m[1];
+    else if ((m = ua.match(/Version\/(\d+)[\d.]* .*Safari/))) br = 'Safari ' + m[1]; else if (/Safari/.test(ua)) br = 'Safari';
+    if (/WhatsApp|FBAN|FBAV|Instagram/.test(ua)) br += ' (דפדפן פנימי של אפליקציה)';
+    return { dev: dev, br: br };
+  }
+  function tzInfo() {
+    var o = -new Date().getTimezoneOffset(), a = Math.abs(o), z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return (z === 'Asia/Jerusalem' ? 'ישראל' : z || 'לא זוהה') + ' (UTC' + (o < 0 ? '-' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + ('0' + a % 60).slice(-2) : '') + ')';
+  }
+  function certSeal(g, cx, cy, r, code, date) {
+    var NV = '#1b3c7b', GD = '#7f6a36', HE = 'Rubik, Arial, sans-serif';
+    var ring = function (rr, lw, col) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.arc(0, 0, rr, 0, Math.PI * 2); g.stroke(); };
+    /* טקסט על קשת: האותיות בסדר שבו הן נראות משמאל לימין; top – ראש האות החוצה, אחרת ראש האות למרכז */
+    var arc = function (chars, rr, mid, top, font, col) {
+      g.font = font; g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr';
+      var ws = chars.map(function (c) { return g.measureText(c).width + r * 0.012; }), tot = ws.reduce(function (a, b) { return a + b; }, 0) / rr, a = top ? mid - tot / 2 : mid + tot / 2;
+      chars.forEach(function (c, i) { var d = ws[i] / rr, t = top ? a + d / 2 : a - d / 2; g.save(); g.translate(Math.cos(t) * rr, Math.sin(t) * rr); g.rotate(top ? t + Math.PI / 2 : t - Math.PI / 2); g.fillText(c, 0, 0); g.restore(); a += top ? d : -d; });
+    };
+    g.save(); g.translate(cx, cy); g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill();
+    ring(r * 0.972, r * 0.03, NV); ring(r * 0.925, r * 0.006, GD); ring(r * 0.62, r * 0.012, NV); ring(r * 0.655, r * 0.006, GD);
+    arc('SHOOV LAW '.split('').concat('נחתם באמצעות מערכות'.split('').reverse()), r * 0.79, -Math.PI / 2, true, '700 ' + (r * 0.118) + 'px ' + HE, NV);
+    arc('אביתר שוב חברת עורכי דין · מוגן בטביעה דיגיטלית'.split('').reverse(), r * 0.79, Math.PI / 2, false, '500 ' + (r * 0.098) + 'px ' + HE, GD);
+    g.fillStyle = GD; [-1, 1].forEach(function (sd) { g.save(); g.translate(sd * r * 0.868, 0); g.rotate(Math.PI / 4); g.fillRect(-r * 0.024, -r * 0.024, r * 0.048, r * 0.048); g.restore(); });
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.direction = 'ltr';
+    var sp = function (t, y, font, col, ls) { g.font = font; g.fillStyle = col; var cs = t.split(''), ws = cs.map(function (c) { return g.measureText(c).width + ls; }), tot = ws.reduce(function (a, b) { return a + b; }, 0) - ls, x = -tot / 2; g.textAlign = 'left'; cs.forEach(function (c, i) { g.fillText(c, x, y); x += ws[i]; }); g.textAlign = 'center'; };
+    sp('SHOOV', -r * 0.17, '500 ' + (r * 0.215) + 'px Cinzel, "Times New Roman", serif', NV, r * 0.02);
+    g.fillStyle = NV; g.fillRect(-r * 0.43, -r * 0.115, r * 0.86, r * 0.01);
+    sp('LAW FIRM', -r * 0.01, '400 ' + (r * 0.078) + 'px Cinzel, "Times New Roman", serif', GD, r * 0.035);
+    g.direction = 'rtl'; g.font = '400 ' + (r * 0.068) + 'px ' + HE; g.fillStyle = GD; g.fillText('קוד אימות', 0, r * 0.17);
+    g.direction = 'ltr'; g.font = '700 ' + (r * 0.092) + 'px ' + HE; g.fillStyle = NV; g.fillText(code, 0, r * 0.29);
+    g.fillStyle = GD; g.fillRect(-r * 0.23, r * 0.335, r * 0.46, r * 0.006);
+    g.font = '700 ' + (r * 0.078) + 'px ' + HE; g.fillStyle = NV; g.fillText(date, 0, r * 0.435);
+    g.restore(); g.textBaseline = 'alphabetic';
+  }
+  /* משבצת "אישור עורך דין" – מיקום קבוע בדף (בפיקסלים של הציור, 1240x1754): x 90..607, y 1374..1634. WORK מוסיף לשם חתימה וחותמת. */
+  function signPage(when, np) {
     var W = 1240, H = 1754, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var g = cv.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#172a4f';
-    var y = 150, R = W - 110, line = function (t, size, w, col) { g.font = (w || 400) + ' ' + size + 'px Rubik, Arial, sans-serif'; g.fillStyle = col || '#0f1624'; g.fillText(t, R, y); y += size * 1.7; };
-    line('אביתר שוב – חברת עורכי דין', 30, 500, '#576175');
-    line('דף חתימה אלקטרונית', 52, 700, '#172a4f'); y += 10;
-    g.fillStyle = '#dfa620'; g.fillRect(110, y - 30, W - 220, 3); y += 30;
-    line('מסמך: ' + INFO.title, 32); line('החותם: ' + (INFO.name || '') + (INFO.of > 1 ? '  (חותם/ת ' + INFO.seq + ' מתוך ' + INFO.of + ')' : ''), 32); line('מועד החתימה: ' + when, 32);
-    line(INFO.level === 'l' ? 'אימות: קישור אישי שנשלח לחותם (חתימה קלה, בלי קוד)' : 'אימות: קוד חד-פעמי שנשלח ל-' + (INFO.mail || 'מייל שבתיק'), 32); line('מזהה בקשה: ' + REF, 32);
-    line('טביעת אצבע של המסמך המקורי (SHA-256):', 26, 400, '#576175');
-    g.direction = 'ltr'; g.textAlign = 'right'; line(H0.slice(0, 32), 24, 400, '#576175'); line(H0.slice(32), 24, 400, '#576175'); g.direction = 'rtl';
-    y += 20; line('חתימה:', 32, 500);
-    var pad = $('pad'); var sw = 640, sh = sw * pad.height / pad.width;
-    g.strokeStyle = '#d1d6e0'; g.lineWidth = 2; g.strokeRect(R - sw, y - 20, sw, sh + 20); g.drawImage(pad, R - sw, y - 10, sw, sh);
-    y += sh + 70;
-    g.font = '400 24px Rubik, Arial, sans-serif'; g.fillStyle = '#576175';
-    [(INFO.level === 'l' ? 'החותם פתח קישור אישי' : 'החותם אימת את זהותו בקוד חד-פעמי') + ', צפה במסמך, אישר שקרא אותו והסכים לחתום עליו באופן אלקטרוני.', 'דף תיעוד מלא נשמר במשרד. כל שינוי בקובץ אחרי החתימה ישנה את טביעת האצבע שלו.'].forEach(function (t) { g.fillText(t, R, y); y += 40; });
+    var SER = '"Frank Ruhl Libre", David, "Times New Roman", serif', MONO = '"Courier New", Courier, monospace', INK = '#111', GR = '#555';
+    var L = 90, R = W - 90, y, C = INFO.cert || {}, D = devInfo(navigator.userAgent), now = new Date();
+    var F = function (w, s, f) { g.font = w + ' ' + s + 'px ' + (f || SER); };
+    var T = function (t, x, yy, al, dir) { g.direction = dir || 'rtl'; g.textAlign = al || 'right'; g.fillText(String(t), x, yy); };
+    var fit = function (t, w, s, max, f) { do { F(w, s, f); s--; } while (g.measureText(t).width > max && s > 12); };
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    /* ראש הדף */
+    g.fillStyle = INK; F(700, 31); T('אביתר שוב – חברת עורכי דין', R, 112);
+    g.fillStyle = GR; F(400, 19); T('מערכת החתימות של המשרד · מסמך פנימי לתיוק', R, 142);
+    g.fillStyle = INK; F(400, 20); T('אישור מס׳ ' + REF, L, 108, 'left'); if (C.num) T('תיק מס׳ ' + C.num, L, 138, 'left');
+    g.fillRect(L, 158, R - L, 3); g.fillRect(L, 165, R - L, 1);
+    F(700, 44); T('אישור חתימה אלקטרונית', W / 2, 224, 'center');
+    g.fillStyle = GR; F(400, 19); T('מצורף למסמך החתום ומהווה חלק בלתי נפרד ממנו', W / 2, 254, 'center');
+    y = 282;
+    var table = function (cap, rows, lw) {
+      lw = lw || 290; var rh = 48;
+      g.fillStyle = INK; F(700, 23); T(cap, R, y + 22); y += 34;
+      rows.forEach(function (r) {
+        g.fillStyle = '#f1f2f4'; g.fillRect(R - lw, y, lw, rh);
+        g.strokeStyle = '#2b2b2b'; g.lineWidth = 1.5; g.strokeRect(L, y, R - L, rh); g.beginPath(); g.moveTo(R - lw, y); g.lineTo(R - lw, y + rh); g.stroke();
+        g.fillStyle = INK;
+        if (r[3]) { F(400, 19, MONO); T(r[0], R - 14, y + 31, 'right', 'ltr'); } else { F(500, 21); T(r[0], R - 14, y + 31); }
+        var max = R - lw - L - 28, v = String(r[1] == null || r[1] === '' ? '—' : r[1]);
+        if (r[2]) { fit(v, 400, 19, max, MONO); T(v, R - lw - 14, y + 31, 'right', 'ltr'); } else { fit(v, 400, 22, max); T(v, R - lw - 14, y + 31); }
+        y += rh;
+      });
+      y += 20;
+    };
+    var nm = (C.full || INFO.name || '') + (INFO.of > 1 ? ' (חותם/ת ' + INFO.seq + ' מתוך ' + INFO.of + ')' : '');
+    var to = C.to ? (C.via === 'wa' ? 'וואטסאפ, טלפון ' : 'דוא"ל ') + C.to : INFO.mail ? 'דוא"ל ' + INFO.mail : '';
+    var ver = INFO.level === 'l' ? 'קישור אישי חד-ערכי שנשלח לחותם בלבד (חתימה קלה, בלי קוד)' : INFO.level === 'h' ? 'קוד חד-פעמי, ואימות זהות בפגישת וידאו עם עורך הדין' : 'קוד חד-פעמי שנשלח לחותם, בנוסף לקישור האישי';
+    table('א. המסמך', [['שם המסמך', INFO.title], ['היקף', (np ? np + (np > 1 ? ' עמודים' : ' עמוד') + ' · ' : '') + (MY.length ? 'חתימה ב-' + MY.length + (MY.length > 1 ? ' מקומות' : ' מקום') : 'חתימה בדף זה')], ['הוכן ונשלח על ידי', (C.by ? C.by + ', ' : '') + 'מטעם המשרד'], ['טביעת אצבע (SHA-256)', H0, 1]]);
+    table('ב. החותם', [['שם', nm], ['הקישור נשלח אל', to], ['אופן האימות', ver]]);
+    table('ג. מאיפה נחתם', [['מכשיר', D.dev], ['דפדפן', D.br], ['אזור זמן במכשיר', tzInfo()], ['כתובת IP', IP || 'לא נרשמה', IP ? 1 : 0]]);
+    var ev = []; if (C.sent) ev.push([fmtS(new Date(C.sent)), 'המסמך נשלח לחותם מהמשרד']);
+    ev.push([fmtS(T_OPEN), 'החותם פתח את הקישור האישי']); if (T_VER) ev.push([fmtS(T_VER), 'החותם אימת את זהותו בקוד חד-פעמי']);
+    ev.push([fmtS(T_READ), 'החותם סימן "קראתי את המסמך" והמשיך לחתימה'], [fmtS(now), 'החותם חתם על המסמך']);
+    table('ד. רצף האירועים (לפי שעון המכשיר של החותם)', ev.map(function (e) { return [e[0], e[1], 0, 1]; }), 290);
+    /* הצהרה */
+    g.fillStyle = INK; F(400, 19); T('החותם צפה במסמך המלא, אישר שקרא אותו והסכים לחתום עליו באופן אלקטרוני. יומן הפעולות המלא שמור במערכת המשרד.', R, 1316);
+    /* משבצות החתימה */
+    var bw = (R - L - 26) / 2, by = 1334, bh = 300;
+    var box = function (x, t) { g.fillStyle = '#f1f2f4'; g.fillRect(x, by, bw, 40); g.strokeStyle = '#2b2b2b'; g.lineWidth = 1.5; g.strokeRect(x, by, bw, bh); g.beginPath(); g.moveTo(x, by + 40); g.lineTo(x + bw, by + 40); g.stroke(); g.fillStyle = INK; F(700, 22); T(t, x + bw - 14, by + 28); };
+    box(R - bw, 'חתימת החותם'); box(L, 'אישור עורך דין');
+    var S = SIG || $('pad'), aw = 236, ah = 150, ax = R - 18 - aw, ay = by + 62;
+    if (S && S.width && S.height) { var k = Math.min(aw / S.width, ah / S.height), dw = S.width * k, dh = S.height * k; g.drawImage(S, ax + (aw - dw) / 2, ay + (ah - dh) / 2, dw, dh); }
+    g.strokeStyle = '#2b2b2b'; g.lineWidth = 1; g.beginPath(); g.moveTo(ax, ay + ah + 12); g.lineTo(ax + aw, ay + ah + 12); g.stroke();
+    g.fillStyle = INK; fit(C.full || INFO.name || '', 400, 19, aw); T(C.full || INFO.name || '', ax + aw / 2, ay + ah + 40, 'center');
+    /* חותמת האימות העגולה של המשרד (30.11.26, לפי העיצוב של עו"ד שוב): קוד אימות ותאריך לכל מסמך */
+    certSeal(g, R - bw + 136, by + 40 + 130, 122, 'SL-' + now.getFullYear() + '-' + String(REF || '').replace(/^s/, '').toUpperCase(), when.slice(0, 10));
+    /* תחתית */
+    g.fillStyle = INK; g.fillRect(L, H - 86, R - L, 1);
+    g.fillStyle = GR; F(400, 17); T('אביתר שוב – חברת עורכי דין · אישור ' + REF, R, H - 60); T('לאימות ולצפייה ברצף האירועים המלא: לחיצה על חותמת האימות', L, H - 60, 'left'); T('כל שינוי בקובץ אחרי החתימה משנה את טביעת האצבע שלו', W / 2, H - 34, 'center');
     return cv;
   }
+  function ipGet() { try { var ac = window.AbortController ? new AbortController() : null; if (ac) setTimeout(function () { ac.abort(); }, 5000);
+    fetch('https://api.ipify.org?format=json', ac ? { signal: ac.signal } : {}).then(function (r) { return r.json(); }).then(function (j) { if (j && /^[0-9a-fA-F.:]{7,45}$/.test(j.ip || '')) IP = j.ip; }).catch(function () {}); } catch (e) {} }
+  function certFonts() { try { return Promise.race([Promise.all([document.fonts.load('700 40px "Frank Ruhl Libre"'), document.fonts.load('500 20px "Frank Ruhl Libre"'), document.fonts.load('400 20px "Frank Ruhl Libre"'), document.fonts.load('500 20px Cinzel'), document.fonts.load('400 20px Cinzel'), document.fonts.load('700 20px Rubik'), document.fonts.load('500 20px Rubik')]), new Promise(function (ok) { setTimeout(ok, 3500); })]).catch(function () {}); } catch (e) { return Promise.resolve(); } }
   function footer(when) {
     var cv = document.createElement('canvas'); cv.width = 1400; cv.height = 40; var g = cv.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, 1400, 40); g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#576175'; g.font = '400 24px Rubik, Arial, sans-serif';
@@ -349,7 +478,7 @@ input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,42,79,.1)}
     if (k === 'C') { $('h2').textContent = 'בדיקה ואישור סופי'; $('sub2').textContent = 'זה המסמך עם החתימה שלך' + (n > 1 ? ' בכל ' + n + ' המקומות' : '') + '. אם הכל נראה טוב – לוחצים על אישור סופי.'; }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  $('toSign').onclick = function () { if (!$('agree').checked) { say('צריך לסמן שקראת את המסמך', true); return; } say(''); phase('B'); };
+  $('toSign').onclick = function () { if (!$('agree').checked) { say('צריך לסמן שקראת את המסמך', true); return; } say(''); T_READ = new Date(); phase('B'); };
   $('backA').onclick = function () { say(''); phase('A'); };
   $('reSign').onclick = function () { say(''); OUT = null; render(ORIG); phase('B'); };
 
@@ -357,13 +486,17 @@ input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,42,79,.1)}
   var WHEN = '';
   function build() {
     WHEN = fmt(new Date()); SIG = trimPad();
-    return PDFLib.PDFDocument.load(ORIG, { ignoreEncryption: true }).then(function (doc) {
-      return Promise.all([doc.embedPng(png(footer(WHEN))), doc.embedPng(png(signPage(WHEN))), MY.length ? doc.embedPng(png(SIG)) : null]).then(function (im) {
+    return certFonts().then(function () { return PDFLib.PDFDocument.load(ORIG, { ignoreEncryption: true }); }).then(function (doc) {
+      var np0 = doc.getPages().length - (INFO.of > 1 ? Math.max(0, (Number(INFO.seq) || 1) - 1) : 0);
+      return Promise.all([doc.embedPng(png(footer(WHEN))), doc.embedPng(png(signPage(WHEN, np0))), MY.length ? doc.embedPng(png(SIG)) : null]).then(function (im) {
         var pgs = doc.getPages();
         if (im[2]) MY.forEach(function (q) { var pg = pgs[q.p - 1]; if (!pg) return; var s = pg.getSize(), bw = q.w * s.width, bh = q.h * s.height, r = im[2].width / im[2].height, dw = bw, dh = bw / r; if (dh > bh) { dh = bh; dw = bh * r; }
           pg.drawImage(im[2], { x: q.x * s.width + (bw - dw) / 2, y: s.height - (q.y + q.h) * s.height + (bh - dh) / 2, width: dw, height: dh }); });
         pgs.forEach(function (pg) { var s = pg.getSize(), w = Math.min(s.width - 40, 420), h = w * 40 / 1400; pg.drawImage(im[0], { x: (s.width - w) / 2, y: 4 + Math.max(0, (INFO.seq || 1) - 1) * (h + 2), width: w, height: h }); });
         var last = doc.addPage([595.28, 841.89]); last.drawImage(im[1], { x: 0, y: 0, width: 595.28, height: 841.89 });
+        /* לחיצה על חותמת האימות פותחת את עמוד האימות עם רצף האירועים (מרכז החותמת בציור: 769,1504, רדיוס 122) */
+        try { var kq = 595.28 / 1240, lk = doc.context.register(doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [(769 - 122) * kq, 841.89 - (1504 + 122) * kq, (769 + 122) * kq, 841.89 - (1504 - 122) * kq], Border: [0, 0, 0], A: { Type: 'Action', S: 'URI', URI: PDFLib.PDFString.of('https://doc.shoov.co.il/verify/#' + REF + '.' + H0.slice(0, 16)) } })); last.node.set(PDFLib.PDFName.of('Annots'), doc.context.obj([lk])); } catch (e) {}
+        try { doc.setKeywords(['shoov-cert-v2']); } catch (e) {}
         doc.setModificationDate(new Date()); return doc.save();
       });
     });
@@ -378,10 +511,10 @@ input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,42,79,.1)}
   $('pDone').onclick = function () {
     var btn = this; if (!OUT) return;
     busy(btn, true, 'שולחים למשרד…'); say(''); $('reSign').disabled = true;
-    call('done', TOK, SESS, { data: bytesToB64(OUT), ua: navigator.userAgent, tzo: new Date().getTimezoneOffset() })
+    call('done', TOK, SESS, { data: bytesToB64(OUT), ua: navigator.userAgent, tzo: new Date().getTimezoneOffset(), ip: IP })
       .then(function (d) {
         show('s3'); $('okt').textContent = 'המסמך "' + INFO.title + '" נחתם ונשלח למשרד. תודה! אין צורך לעשות שום דבר נוסף.';
-        if (d && d.group && d.group.length > 1) { $('okt').textContent = d.next ? 'חתמת ✓ – המסמך הועבר כעת לחתימת ' + d.next.name + '. אין צורך לעשות שום דבר נוסף.' : 'חתמת ✓ – כל החותמים חתמו. המסמך החתום נשלח למשרד.'; $('okt').parentNode.insertBefore(grpList(d.group, INFO.seq), $('okt').nextSibling); }
+        if (d && d.group && d.group.length > 1) { $('okt').textContent = d.next ? 'חתמת ✓ – המסמך הועבר כעת לחתימת ' + d.next.name + '. שלחנו אל ' + d.next.name + ' קישור אישי נפרד בהודעה משלו – החתימה הבאה נעשית מהקישור הזה, לא מהקישור שלך.' : 'חתמת ✓ – כל החותמים חתמו. המסמך החתום נשלח למשרד.'; $('okt').parentNode.insertBefore(grpList(d.group, INFO.seq), $('okt').nextSibling); }
         say(''); window.scrollTo({ top: 0, behavior: 'smooth' });
       }).catch(function (e) { say(e.message || 'החתימה לא נשמרה – אפשר לנסות שוב', true); busy(btn, false, '✓ אישור סופי ושליחה למשרד'); $('reSign').disabled = false; });
   };
