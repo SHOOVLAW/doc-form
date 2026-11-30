@@ -277,6 +277,16 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
     if (r.lic) copy('מספר רישיון עו״ד', String(r.lic));
     copy('מייל עורך הדין', 'er@shoovlaw.com');
     box.appendChild(E('div', 'החתימה תיפתח אחרי שעורך הדין יאשר את זהותך בפגישה.', 'margin-top:6px;color:#576175'));
+    /* הסכמה להקלטת הפגישה (30.11.26, לבקשת עו"ד שוב): בלי סימון אי אפשר להמשיך לקוד. נרשם ביומן המסמך */
+    if (r.cert && r.cert.rec) {
+      var gate = function (on) { ['sendCode', 'codeWa', 'verify', 'again'].forEach(function (id) { if ($(id)) $(id).disabled = !on; }); };
+      var lab = E('label', null, 'display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border:1px solid #d1d6e0;border-radius:10px;background:#fff;cursor:pointer');
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.style.cssText = 'margin-top:4px;flex:none'; cb.checked = !!r.cert.recOk; if (r.cert.recOk) { cb.disabled = true; T_REC = new Date(r.cert.recOk); }
+      lab.appendChild(cb); lab.appendChild(E('span', 'ידוע לי שפגישת הווידאו עם עורך הדין מוקלטת לצורך תיעוד אימות הזהות והחתימה, ואני מסכים/ה לכך. ההקלטה נשמרת בתיק שלי במשרד.'));
+      box.appendChild(lab); gate(cb.checked);
+      cb.onchange = function () { if (!cb.checked) { gate(false); return; } cb.disabled = true;
+        call('recok', TOK).then(function () { T_REC = new Date(); gate(true); }).catch(function (e) { cb.disabled = false; cb.checked = false; say(e.message, true); }); };
+    }
   }
   function waitId() {
     show('s4'); meetBox($('meetBox2'), INFO, false);
@@ -337,7 +347,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
   }
 
   // אישור חתימה אלקטרונית (30.11.26, לבקשת עו"ד שוב) – טופס משרדי: המסמך, החותם, מאיפה נחתם, רצף האירועים, חותמת אימות ומשבצת לאישור עורך דין
-  var T_OPEN = null, T_VER = null, T_READ = null, IP = '';
+  var T_OPEN = null, T_VER = null, T_READ = null, T_REC = null, IP = '';
   var SEAL = new Image(), SEAL_OK = false; SEAL.onload = function () { SEAL_OK = true; }; SEAL.src = 'seal.png';
   function fmtS(d) { return d ? fmt(d) + ':' + ('0' + d.getSeconds()).slice(-2) : '—'; }
   function devInfo(ua) {
@@ -422,7 +432,7 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
     table('ב. החותם', [['שם', nm], ['הקישור נשלח אל', to], ['אופן האימות', ver]]);
     table('ג. מאיפה נחתם', [['מכשיר', D.dev], ['דפדפן', D.br], ['אזור זמן במכשיר', tzInfo()], ['כתובת IP', IP || 'לא נרשמה', IP ? 1 : 0]]);
     var ev = []; if (C.sent) ev.push([fmtS(new Date(C.sent)), 'המסמך נשלח לחותם מהמשרד']);
-    ev.push([fmtS(T_OPEN), 'החותם פתח את הקישור האישי']); if (T_VER) ev.push([fmtS(T_VER), 'החותם אימת את זהותו בקוד חד-פעמי']);
+    ev.push([fmtS(T_OPEN), 'החותם פתח את הקישור האישי']); if (T_REC) ev.push([fmtS(T_REC), 'החותם הסכים להקלטת פגישת האימות']); if (T_VER) ev.push([fmtS(T_VER), 'החותם אימת את זהותו בקוד חד-פעמי']);
     ev.push([fmtS(T_READ), 'החותם סימן "קראתי את המסמך" והמשיך לחתימה'], [fmtS(now), 'החותם חתם על המסמך']);
     table('ד. רצף האירועים (לפי שעון המכשיר של החותם)', ev.map(function (e) { return [e[0], e[1], 0, 1]; }), 290);
     /* הצהרה */
