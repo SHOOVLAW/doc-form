@@ -6,7 +6,7 @@
 <title>פנייה למשרד | שוב – חברת עורכי דין</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="https://shoov.co.il/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&family=Cinzel:wght@500&display=swap" rel="stylesheet">
 <style>
 /* צבעים וגופן כמו באתר shoov.co.il */
 :root{--navy:#172a4f;--ink:#0f1624;--mut:#576175;--line:#d1d6e0;--bg:#f6f7f9;--gold:#dfa620;--ok:#15803d;--bad:#b91c1c}
@@ -48,6 +48,22 @@ textarea{min-height:120px;resize:vertical}
 @media(max-width:560px){.wrap{padding:16px 12px 40px}.row{flex-direction:column;gap:0}.card{padding:20px 16px;border-radius:14px}.brand img{height:104px;margin:-30px 0 -32px}h1{font-size:21px}}
 :focus-visible{outline:3px solid #b8860b;outline-offset:2px}
 .foot a{color:inherit;text-decoration:underline}
+/* מעטפה (30.11.26, לבקשת עו"ד שוב): בשליחה המסמכים נכנסים למעטפה, היא נחתמת ב-SHOOV ונשלחת למשרד. ציור קווי בלבד */
+.envw{display:flex;justify-content:center;margin:14px 0 4px}
+#ev{width:220px;height:auto;overflow:visible}
+#ev .paper{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+#ev .lines line{stroke:#c7cdd8;stroke-width:3;stroke-linecap:round}
+#ev .back,#ev .flapB{fill:#dfe3eb}#ev .front{fill:#e9ecf2}
+#ev .flapB{transition:opacity .2s ease .35s}
+#ev .flap{fill:#dfe3eb;stroke:#d1d6e0;stroke-width:1;transform-origin:130px 112px;transform:scaleY(-1);opacity:0;transition:transform .7s ease .1s,opacity 0s linear .1s}
+#ev .seal{transform-origin:130px 148px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1) .7s}
+#ev .all{transition:transform 1s cubic-bezier(.6,0,.4,1),opacity .8s ease .3s}
+#ev.evC .paper{transform:translateY(80px)}
+#ev.evD .paper,#ev.evE .paper{transform:translateY(96px)}
+#ev.evD .flap,#ev.evE .flap{transform:scaleY(1);opacity:1}#ev.evD .flapB,#ev.evE .flapB{opacity:0}
+#ev.evD .seal,#ev.evE .seal{transform:scale(1)}
+#ev.evE .all{transform:translate(-190px,-120px) rotate(-14deg) scale(.5);opacity:0}
+@media (prefers-reduced-motion: reduce){#ev *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -72,6 +88,17 @@ textarea{min-height:120px;resize:vertical}
     <div class="drop" id="drop" role="button" tabindex="0" aria-labelledby="dropLbl" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><b>📎 צירוף מסמכים או צילום</b><br><small>לחיצה כאן – אפשר לצלם ישר מהטלפון</small></div>
     <input id="fi" type="file" multiple accept="application/pdf,image/*,.doc,.docx" style="display:none">
     <div class="files" id="files"></div>
+<div class="envw" id="envw" hidden aria-hidden="true"><svg id="ev" class="evA" viewBox="0 0 260 200">
+      <g class="all">
+        <defs><clipPath id="evIn"><rect x="0" y="-40" width="260" height="236"/></clipPath></defs>
+        <rect class="back" x="40" y="92" width="180" height="104" rx="8"/>
+        <path class="flapB" d="M40 112 L130 40 L220 112Z"/>
+        <g clip-path="url(#evIn)"><g class="paper"><rect x="62" y="20" width="136" height="150" rx="6" fill="#fff" stroke="#c7cdd8"/><g class="lines"><line x1="178" y1="42" x2="82" y2="42"/><line x1="178" y1="56" x2="96" y2="56"/><line x1="178" y1="70" x2="88" y2="70"/><line x1="178" y1="84" x2="104" y2="84"/><line x1="178" y1="98" x2="92" y2="98"/></g></g></g>
+        <path class="front" d="M40 112 L130 160 L220 112 V188 a8 8 0 0 1 -8 8 H48 a8 8 0 0 1 -8 -8Z"/>
+        <path class="flap" d="M40 112 L130 162 L220 112Z"/>
+        <g class="seal"><circle cx="130" cy="148" r="24" fill="#b8902a"/><circle cx="130" cy="148" r="20" fill="none" stroke="#fff" stroke-opacity=".55"/><text x="130" y="150" text-anchor="middle" font-size="9.5" font-weight="500" letter-spacing="1" fill="#fff" font-family="Cinzel,'Times New Roman',serif">SHOOV</text><line x1="116" y1="154" x2="144" y2="154" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/><text x="130" y="161" text-anchor="middle" font-size="4.2" letter-spacing="1.2" fill="#fff" font-family="Cinzel,'Times New Roman',serif">LAW FIRM</text></g>
+      </g>
+    </svg></div>
     <button class="btn" id="go" type="button">שליחה</button>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
     <div class="note">הפרטים נשמרים במערכת המשרד בלבד ומשמשים לטיפול בפנייה.</div>
@@ -131,17 +158,20 @@ textarea{min-height:120px;resize:vertical}
     if (FILES.some(function (x) { return !x.ok; })) return say('רגע, הקבצים עדיין נבדקים…', true);
     if (!p.text && !FILES.length) return say('נא לכתוב הודעה או לצרף מסמך', true);
     p.nfiles = FILES.length; $('go').disabled = true; say('שולח…');
+    var RM = false; try { RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var ev = function (k) { var x = $('ev'); if (x) x.setAttribute('class', 'ev' + k); };
+    $('envw').hidden = false; ev('A'); setTimeout(function () { ev('C'); }, 60);
     var ref = '';
     call('start', p).then(function (r) { ref = r.ref; var chain = Promise.resolve();
       FILES.forEach(function (x, i) { chain = chain.then(function () { x.st = 'מעלה…'; drawFile(x); say('מעלה מסמך ' + (i + 1) + ' מתוך ' + FILES.length + '…');
         return b64(x.file).then(function (d) { return call('addFile', r.id, { name: x.file.name, mime: x.file.type || (/\.pdf$/i.test(x.file.name) ? 'application/pdf' : 'image/jpeg'), data: d }); }).then(function () { x.st = '✓ נשלח'; drawFile(x); }); }); });
-      return chain.then(function () { return FILES.length ? call('finish', r.id) : true; });
-    }).then(function () {
+      return chain.then(function () { ev('D'); return FILES.length ? call('finish', r.id) : true; });
+    }).then(function () { ev('D'); return new Promise(function (ok) { setTimeout(function () { ev('E'); setTimeout(ok, RM ? 0 : 1300); }, RM ? 0 : 1100); }); }).then(function () {
       var c = $('card'); c.innerHTML = '';
       var d = E('div', 'done'); d.appendChild(E('div', 'ic', '✅')); d.appendChild(E('h1', '', 'הפנייה התקבלה – תודה!'));
       d.appendChild(E('p', 'lead', 'הצוות שלנו יעבור על הפנייה ויחזור אליך בהקדם.')); d.appendChild(E('div', 'ref', 'מספר פנייה: ' + ref));
       var again = E('button', 'btn', 'פנייה נוספת'); again.type = 'button'; again.onclick = function () { location.reload(); }; d.appendChild(again); c.appendChild(d);
-    }).catch(function (e) { $('go').disabled = false; say((e && e.message) || 'משהו השתבש – נא לנסות שוב', true); });
+    }).catch(function (e) { $('envw').hidden = true; $('go').disabled = false; say((e && e.message) || 'משהו השתבש – נא לנסות שוב', true); });
   };
 })();
 </script>
