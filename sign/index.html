@@ -578,22 +578,28 @@ input:focus{border-color:var(--ink);background:var(--bg);box-shadow:none}
   $('backA').onclick = function () { say(''); phase('A'); };
   $('reSign').onclick = function () { say(''); OUT = null; render(ORIG); phase('B'); };
 
-  // בניית המסמך החתום בדפדפן (בלי לשלוח): חתימה בכל המקומות, שורת תיעוד בכל עמוד וחותם אמינות בעמוד הראשון
+  // בניית המסמך החתום בדפדפן (בלי לשלוח): חתימה בכל המקומות וחותם אמינות אחד בעמוד הראשון
   var WHEN = '';
   function build() {
     WHEN = fmt(new Date()); SIG = trimPad();
     return certFonts().then(function () { return SEAL_OK || !SEAL.src ? null : new Promise(function (ok) { var t = setTimeout(ok, 2500); SEAL.addEventListener('load', function () { clearTimeout(t); ok(); }); SEAL.addEventListener('error', function () { clearTimeout(t); ok(); }); }); }).then(function () { return PDFLib.PDFDocument.load(ORIG, { ignoreEncryption: true }); }).then(function (doc) {
       
-      return Promise.all([doc.embedPng(png(footer(WHEN))), doc.embedPng(png(sealBadge(WHEN))), MY.length ? doc.embedPng(png(SIG)) : null]).then(function (im) {
-        var pgs = doc.getPages();
-        if (im[2]) MY.forEach(function (q) { var pg = pgs[q.p - 1]; if (!pg) return; var s = pg.getSize(), bw = q.w * s.width, bh = q.h * s.height, r = im[2].width / im[2].height, dw = bw, dh = bw / r; if (dh > bh) { dh = bh; dw = bh * r; }
-          pg.drawImage(im[2], { x: q.x * s.width + (bw - dw) / 2, y: s.height - (q.y + q.h) * s.height + (bh - dh) / 2, width: dw, height: dh }); });
-        pgs.forEach(function (pg) { var s = pg.getSize(), w = Math.min(s.width - 40, 420), h = w * 40 / 1400; pg.drawImage(im[0], { x: (s.width - w) / 2, y: 4 + Math.max(0, (INFO.seq || 1) - 1) * (h + 2), width: w, height: h }); });
-        /* חותם אמינות קטן בפינה השמאלית התחתונה של העמוד הראשון; בכמה חותמים – כל חותם ליד הקודם. דף התיעוד המלא נשמר בנפרד במשרד */
-        var p1 = pgs[0], s1 = p1.getSize(), sd = 68, sh = sd * 410 / 360, sx = 34 + (Math.max(1, Number(INFO.seq) || 1) - 1) * (sd + 14), sy = 26;
-        p1.drawImage(im[1], { x: sx, y: sy, width: sd, height: sh });
-        try { var lk = doc.context.register(doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [sx, sy, sx + sd, sy + sh], Border: [0, 0, 0], A: { Type: 'Action', S: 'URI', URI: PDFLib.PDFString.of('https://doc.shoov.co.il/verify/#' + REF + '.' + H0.slice(0, 16)) } }));
-          var an = p1.node.lookup(PDFLib.PDFName.of('Annots')); if (an && an.push) an.push(lk); else p1.node.set(PDFLib.PDFName.of('Annots'), doc.context.obj([lk])); } catch (e) {}
+      /* 01.12.26 (לבקשת עו"ד שוב): בלי שורת "נחתם דיגיטלית" בתחתית העמודים – היא כיסתה תוכן. חותם אמינות אחד בלבד, בפינה השמאלית התחתונה של העמוד הראשון.
+         חותם שכבר נמצא (חותם קודם באותו מסמך) – לא מוסיפים עוד אחד, רק מעדכנים את הקישור שלו לחותם האחרון */
+      var VURL = 'https://doc.shoov.co.il/verify/#' + REF + '.' + H0.slice(0, 16), pgs = doc.getPages(), p1 = pgs[0], old = null;
+      try { var an0 = p1.node.lookup(PDFLib.PDFName.of('Annots')); if (an0 && an0.asArray) an0.asArray().forEach(function (r) { var a = doc.context.lookup(r), A = a && a.lookup ? a.lookup(PDFLib.PDFName.of('A')) : null, u = A && A.lookup ? A.lookup(PDFLib.PDFName.of('URI')) : null;
+        if (u && /doc\.shoov\.co\.il\/verify\//.test(u.decodeText ? u.decodeText() : String(u))) old = A; }); } catch (e) { old = null; }
+      return Promise.all([old ? null : doc.embedPng(png(sealBadge(WHEN))), MY.length ? doc.embedPng(png(SIG)) : null]).then(function (im) {
+        if (im[1]) MY.forEach(function (q) { var pg = pgs[q.p - 1]; if (!pg) return; var s = pg.getSize(), bw = q.w * s.width, bh = q.h * s.height, r = im[1].width / im[1].height, dw = bw, dh = bw / r; if (dh > bh) { dh = bh; dw = bh * r; }
+          pg.drawImage(im[1], { x: q.x * s.width + (bw - dw) / 2, y: s.height - (q.y + q.h) * s.height + (bh - dh) / 2, width: dw, height: dh }); });
+        if (old) { try { old.set(PDFLib.PDFName.of('URI'), PDFLib.PDFString.of(VURL)); } catch (e) {} }
+        else {
+          var cb = { x: 0, y: 0 }; try { cb = p1.getCropBox(); } catch (e) {}
+          var sd = 68, sh = sd * 410 / 360, sx = cb.x + 34, sy = cb.y + 26;
+          p1.drawImage(im[0], { x: sx, y: sy, width: sd, height: sh });
+          try { var lk = doc.context.register(doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [sx, sy, sx + sd, sy + sh], Border: [0, 0, 0], A: { Type: 'Action', S: 'URI', URI: PDFLib.PDFString.of(VURL) } }));
+            var an = p1.node.lookup(PDFLib.PDFName.of('Annots')); if (an && an.push) an.push(lk); else p1.node.set(PDFLib.PDFName.of('Annots'), doc.context.obj([lk])); } catch (e) {}
+        }
         try { doc.setKeywords(['shoov-cert-v3']); } catch (e) {}
         doc.setModificationDate(new Date()); return doc.save();
       });
