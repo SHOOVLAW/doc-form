@@ -175,5 +175,50 @@ textarea{min-height:120px;resize:vertical}
   };
 })();
 </script>
+<!-- WORK: שליחה במקביל למערכת החדשה (10.12.26). לא משנה את השליחה לסקריפט הישן -->
+<script>
+(function body() {
+  (function () {
+    var OLD_URL = 'https://script.google.com/macros/s/AKfycbwiARoOPczzGXrj8_lK9SREw0xcWK65FKBCrigJeS03_xZCEFgDhxlL6ODnT7ESQ4-oWA/exec', NEW_URL = 'https://work-run-w7syty4vja-zf.a.run.app/hooks/form/contact', KIND = 'contact';
+    if (!window.fetch || window.__workMirror) return; window.__workMirror = 1;
+    var T0 = Date.now(), K = ('w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^A-Za-z0-9_-]/g, '');
+    /* שדה מלכודת: מוסתר מאנשים, בוטים ממלאים אותו */
+    var hp = document.createElement('input'); hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
+    hp.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0';
+    if (document.body) document.body.appendChild(hp); else document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(hp); });
+    var fetch0 = window.fetch.bind(window), ids = {}, chain = Promise.resolve();
+    function send(o, small) {
+      /* מפתח כפילות: אותו דף + אותו תוכן = אותה פנייה (לחיצה כפולה / ניסיון חוזר). תוכן אחר (למשל מועד אחר אחרי שגיאה) – פנייה חדשה */
+      var s = JSON.stringify(o.a || ''), h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+      o._f = { t: Date.now() - T0, hp: hp.value || '' }; o._k = K + '-' + h.toString(36);
+      return fetch0(NEW_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o), keepalive: !!small, credentials: 'omit' })
+        .then(function (r) { return r.json(); }).catch(function () { return null; });
+    }
+    function later(f) { chain = chain.then(f).catch(function () { return null; }); return chain; }
+    window.fetch = function (url, opt) {
+      var p = fetch0(url, opt);
+      try {
+        if (String(url) === OLD_URL && opt && typeof opt.body === 'string') {
+          var j = JSON.parse(opt.body);
+          if (KIND === 'meet' && j.fn === 'mreq') later(function () { return send({ fn: 'mreq', a: j.a }, true); });
+          if (KIND === 'contact' && j.fn === 'start') {
+            var mine = later(function () { return send({ fn: 'start', a: j.a }, true); });
+            /* המזהה של הסקריפט הישן ← המזהה אצלנו (נקרא לפני שהדף קורא את התשובה) */
+            p.then(function (r) { return r.clone().json(); }).then(function (x) {
+              if (x && x.ok && x.r && x.r.id) ids[x.r.id] = mine.then(function (n) { return n && n.ok && n.r ? n.r.id : null; });
+            }).catch(function () {});
+          }
+          if (KIND === 'contact' && (j.fn === 'addFile' || j.fn === 'finish')) {
+            var old = j.a, fn = j.fn, b = j.b;
+            later(function () { return (ids[old] || Promise.resolve(null)).then(function (nid) { return nid ? send(fn === 'addFile' ? { fn: fn, a: nid, b: b } : { fn: fn, a: nid }, fn === 'finish') : null; }); });
+          }
+        }
+      } catch (e) {}
+      return p;
+    };
+  })();
+})();
+</script>
+
 </body>
 </html>
